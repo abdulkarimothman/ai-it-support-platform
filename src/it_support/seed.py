@@ -8,8 +8,16 @@ from it_support.models import Base, Department, Service, Ticket, User
 
 DEPARTMENTS = ["IT", "Finance", "HR", "Sales", "Engineering"]
 SERVICES = {
-    "VPN": "degraded", "DNS": "down", "Email": "up", "Identity": "up", "MFA": "up",
-    "WiFi": "up", "FileShare": "up", "Printing": "up", "Intranet": "up", "HRPortal": "up",
+    "VPN": "degraded",
+    "DNS": "down",
+    "Email": "up",
+    "Identity": "up",
+    "MFA": "up",
+    "WiFi": "up",
+    "FileShare": "up",
+    "Printing": "up",
+    "Intranet": "up",
+    "HRPortal": "up",
 }
 
 FIRST_NAMES = ["Alex", "Sam", "Lina", "Omar", "Nora", "Jonas", "Maya", "Karim"]
@@ -41,10 +49,18 @@ TICKETS = [
     (23, "other", "low", "new", "Slow WiFi", "WiFi is slow in the meeting room."),
     (24, "vpn", "low", "resolved", "VPN client update", "The VPN client asked for an update."),
     (25, "email", "medium", "resolved", "Shared mailbox", "I cannot open the shared mailbox."),
-    (26, "account_lockout", "medium", "closed", "Locked yesterday", "Locked after wrong passwords."),
+    (
+        26,
+        "account_lockout",
+        "medium",
+        "closed",
+        "Locked yesterday",
+        "Locked after wrong passwords.",
+    ),
     (27, "other", "low", "closed", "Missing folder", "The team folder was missing."),
     (28, "other", "medium", "escalated", "Strange popup", "A popup keeps asking for my password."),
 ]
+
 
 def build_users():
     rng = random.Random(42)
@@ -101,14 +117,16 @@ def seed(engine):
         session.flush()  # users must exist before their tickets
 
         for requester_id, category, priority, status, title, description in TICKETS:
-            session.add(Ticket(
-                requester_id=requester_id,
-                category=category,
-                priority=priority,
-                status=status,
-                title=title,
-                description=description,
-            ))
+            session.add(
+                Ticket(
+                    requester_id=requester_id,
+                    category=category,
+                    priority=priority,
+                    status=status,
+                    title=title,
+                    description=description,
+                )
+            )
 
     return True
 

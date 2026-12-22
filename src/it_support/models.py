@@ -8,24 +8,27 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 def db_enum(enum):
     return Enum(enum, native_enum=False, create_constraint=True)
 
+
 def now():
-    return datetime.now(UTC)     # pass "now" without (), so SQLAlchemy calls it for every new row
+    return datetime.now(UTC)  # pass "now" without (), so SQLAlchemy calls it for every new row
+
 
 class ServiceStatus(StrEnum):
     up = "up"
     degraded = "degraded"
     down = "down"
 
+
 class AccountStatus(StrEnum):
     active = "active"
     locked = "locked"
     disabled = "disabled"
 
+
 class Role(StrEnum):
     employee = "employee"
     it_support = "it_support"
     it_admin = "it_admin"
-
 
 
 class Category(StrEnum):
@@ -35,6 +38,7 @@ class Category(StrEnum):
     email = "email"
     account_lockout = "account_lockout"
     other = "other"
+
 
 class Priority(StrEnum):
     low = "low"
@@ -51,6 +55,7 @@ class TicketStatus(StrEnum):
     resolved = "resolved"
     closed = "closed"
     escalated = "escalated"
+
 
 class Agent(StrEnum):
     triage = "triage"
@@ -84,6 +89,7 @@ class Decision(StrEnum):
     executed = "executed"
     failed = "failed"
 
+
 class Base(DeclarativeBase):
     pass
 
@@ -94,12 +100,14 @@ class Department(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(unique=True)
 
+
 class Service(Base):
     __tablename__ = "services"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(unique=True)
     status: Mapped[ServiceStatus] = mapped_column(db_enum(ServiceStatus))
+
 
 class User(Base):
     __tablename__ = "users"
@@ -111,6 +119,7 @@ class User(Base):
     role: Mapped[Role] = mapped_column(db_enum(Role))
     account_status: Mapped[AccountStatus] = mapped_column(db_enum(AccountStatus))
     mfa_enabled: Mapped[bool]
+
 
 class Ticket(Base):
     __tablename__ = "tickets"
@@ -124,9 +133,7 @@ class Ticket(Base):
     status: Mapped[TicketStatus] = mapped_column(db_enum(TicketStatus), default=TicketStatus.new)
     assigned_to: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
     created_at: Mapped[datetime] = mapped_column(default=now)
-    updated_at: Mapped[datetime] = mapped_column(
-        default=now, onupdate=now
-    )
+    updated_at: Mapped[datetime] = mapped_column(default=now, onupdate=now)
 
 
 class Investigation(Base):
@@ -143,9 +150,7 @@ class Investigation(Base):
 
 class ApprovalRequest(Base):
     __tablename__ = "approval_requests"
-    __table_args__ = (
-        CheckConstraint("approver_id != requested_by", name="separation_of_duties"),
-    )
+    __table_args__ = (CheckConstraint("approver_id != requested_by", name="separation_of_duties"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     ticket_id: Mapped[int] = mapped_column(ForeignKey("tickets.id"))
