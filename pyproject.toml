@@ -8,6 +8,7 @@ dependencies = [
   "langchain-mcp-adapters",
   "mcp",
   "python-dotenv",
+  "sqlalchemy>=2.0",
 ]
 
 [project.optional-dependencies]
