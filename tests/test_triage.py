@@ -13,7 +13,8 @@ def test_triage_returns_category_and_priority():
 
 
 def test_triage_rejects_unknown_category():
-    llm = MockLLM(['{"category": "coffee", "priority": "high"}',
-                   '{"category": "other", "priority": "low"}'])
+    llm = MockLLM(
+        ['{"category": "coffee", "priority": "high"}', '{"category": "other", "priority": "low"}']
+    )
 
     assert triage(llm, "Coffee", "The machine is broken.").category == "other"

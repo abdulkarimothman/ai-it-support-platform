@@ -17,7 +17,9 @@ def get_session():
     with Session(engine) as session:
         yield session
 
+
 SessionDep = Annotated[Session, Depends(get_session)]
+
 
 @app.get("/health")
 def health():
@@ -47,10 +49,9 @@ def create_ticket(data: TicketCreate, session: SessionDep):
     session.commit()
     return ticket
 
+
 @app.patch("/tickets/{ticket_id}", response_model=TicketRead)
-def update_status(
-    ticket_id: int, data: TicketStatusUpdate, session: SessionDep
-):
+def update_status(ticket_id: int, data: TicketStatusUpdate, session: SessionDep):
     ticket = session.get(Ticket, ticket_id)
     if ticket is None:
         raise HTTPException(status_code=404, detail="Ticket not found")

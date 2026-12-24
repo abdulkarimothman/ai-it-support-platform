@@ -18,6 +18,7 @@ class MockLLM:
         self.prompts.append(prompt)
         return self.responses.pop(0)
 
+
 class OllamaLLM:
     def __init__(self, model: str = "llama3.1"):
         self.client = ChatOllama(model=model, temperature=0)
